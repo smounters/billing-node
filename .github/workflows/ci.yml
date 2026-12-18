@@ -21,6 +21,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
 
   smoke:
     needs: check
@@ -39,12 +43,16 @@ jobs:
           - runtime: deno
     steps:
       - uses: actions/checkout@v7
+      # The built package with its runtime dependencies only: what a user installs.
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.version || '24' }}
           cache: npm
-      - run: npm ci
-      - run: npm run build
+      - run: npm ci --omit=dev
       - uses: oven-sh/setup-bun@v2
         if: matrix.runtime == 'bun'
       - uses: denoland/setup-deno@v2
