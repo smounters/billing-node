@@ -173,6 +173,10 @@ npm test          # vitest: signing, webhook and error vectors, retries (no netw
 node test/smoke.mjs  # the same vectors against dist/, also with bun and deno
 ```
 
+The live scenario (`test/live.mjs`) runs against the dev server on a schedule and on demand (Actions → live).
+It needs the repo secrets `BILLING_API_KEY`, `BILLING_API_SECRET` and `BILLING_BASE_URL`; without them it is skipped.
+Locally: `npm run build && BILLING_API_KEY=... BILLING_API_SECRET=... BILLING_BASE_URL=https://dev-api.smounters.com npm run live`.
+
 ## Development
 
 Generated code in `src/gen` comes from the SMounters proto: `npm run gen -- <path-to-smounters-apps>` (needs `buf`).

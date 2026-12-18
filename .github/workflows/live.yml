@@ -1,0 +1,68 @@
+name: live
+
+# Runs the scenario against the dev server; the matrix is serial because the test merchant is shared.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+
+  live:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include:
+          - runtime: node
+          - runtime: bun
+          - runtime: deno
+    env:
+      BILLING_API_KEY: ${{ secrets.BILLING_API_KEY }}
+      BILLING_API_SECRET: ${{ secrets.BILLING_API_SECRET }}
+      BILLING_BASE_URL: ${{ secrets.BILLING_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --omit=dev
+      - uses: oven-sh/setup-bun@v2
+        if: matrix.runtime == 'bun'
+      - uses: denoland/setup-deno@v2
+        if: matrix.runtime == 'deno'
+        with:
+          deno-version: v2.x
+      - name: live (node)
+        if: matrix.runtime == 'node'
+        run: node test/live.mjs
+      - name: live (bun)
+        if: matrix.runtime == 'bun'
+        run: bun test/live.mjs
+      - name: live (deno)
+        if: matrix.runtime == 'deno'
+        run: deno run -A test/live.mjs

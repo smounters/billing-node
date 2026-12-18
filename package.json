@@ -49,6 +49,7 @@
     "test": "vitest run",
     "build": "tsup",
     "smoke": "node test/smoke.mjs",
+    "live": "node test/live.mjs",
     "prepublishOnly": "npm run build"
   },
   "dependencies": {
