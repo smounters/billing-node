@@ -35,6 +35,7 @@ await billing.customers.recordCustomerPayment({
   customerId,
   amount: { amount: "10.50", currency: "USD" },
   purpose: BillingPaymentPurpose.BALANCE,
+  externalId: "pay-1001", // your payment id, required
 });
 
 // Charge a usage cost from the balance; externalRef is your own reference.

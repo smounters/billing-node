@@ -79,6 +79,9 @@ async function scenario(billing) {
       throw new Error(`getCustomer unknown id: expected BillingError not_found, got ${thrown?.name} ${thrown?.code}`);
     }
     ok("getCustomer not found");
+
+    await billing.catalog.listPlans({});
+    ok("catalog.listPlans");
   } finally {
     if (customerId) {
       try {
