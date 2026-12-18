@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  smoke:
+    needs: check
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runtime: node
+            version: "20"
+          - runtime: node
+            version: "22"
+          - runtime: node
+            version: "24"
+          - runtime: bun
+          - runtime: deno
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.version || '24' }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: oven-sh/setup-bun@v2
+        if: matrix.runtime == 'bun'
+      - uses: denoland/setup-deno@v2
+        if: matrix.runtime == 'deno'
+        with:
+          deno-version: v2.x
+      - name: smoke (node)
+        if: matrix.runtime == 'node'
+        run: node test/smoke.mjs
+      - name: smoke (bun)
+        if: matrix.runtime == 'bun'
+        run: bun test/smoke.mjs
+      - name: smoke (deno)
+        if: matrix.runtime == 'deno'
+        run: deno run -A test/smoke.mjs
