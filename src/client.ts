@@ -58,9 +58,9 @@ export class BillingClient {
     }
     if (!browserWarned && "window" in globalThis && "document" in globalThis) {
       browserWarned = true;
-      console.warn("SMounters Billing: the secret must never reach a browser. Use this SDK on the server only.");
+      console.warn("Saldanta: the secret must never reach a browser. Use this SDK on the server only.");
     }
-    const baseUrl = (options.baseUrl ?? "https://api.smounters.com").replace(/\/+$/, "");
+    const baseUrl = (options.baseUrl ?? "https://api.saldanta.com").replace(/\/+$/, "");
     const transport = createConnectTransport({
       baseUrl: `${baseUrl}/rpc`,
       useBinaryFormat: false,

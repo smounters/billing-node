@@ -1,14 +1,14 @@
 {
   "name": "@smounters/billing",
   "version": "0.1.0",
-  "description": "SMounters Billing SDK for Node.js, Bun, Deno and Cloudflare Workers",
+  "description": "Saldanta SDK for Node.js, Bun, Deno and Cloudflare Workers",
   "license": "MIT",
   "author": "SMounters",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/smounters/billing-node.git"
   },
-  "homepage": "https://docs.smounters.com",
+  "homepage": "https://docs.saldanta.com",
   "keywords": [
     "smounters",
     "billing",
