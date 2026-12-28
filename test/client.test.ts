@@ -50,7 +50,7 @@ describe("signing", () => {
     const { fetch, calls } = stubFetch(ok());
     await client(fetch).customers.listCustomers({});
     const [call] = calls;
-    expect(call?.url).toBe("https://api.smounters.com/rpc/rpc.v1.billing.CustomerService/ListCustomers");
+    expect(call?.url).toBe("https://api.saldanta.com/rpc/rpc.v1.billing.CustomerService/ListCustomers");
     expect(call?.headers.get("sm-api-key")).toBe(KEY);
     expect(call?.headers.get("sm-signature")).toMatch(/^[0-9a-f]{64}$/);
     expect(call?.headers.get("sm-nonce")).toMatch(/^[A-Za-z0-9_-]{8,128}$/);

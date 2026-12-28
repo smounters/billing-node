@@ -1,7 +1,7 @@
 # @smounters/billing
 
-Official SMounters Billing SDK for Node.js, Bun, Deno and Cloudflare Workers (TypeScript, ESM and CJS).
-Documentation: <https://docs.smounters.com>.
+Official Saldanta SDK for Node.js, Bun, Deno and Cloudflare Workers (TypeScript, ESM and CJS).
+Documentation: <https://docs.saldanta.com>.
 
 > **Server only.** The API secret signs every request. Never put it in a browser, a mobile app or a log.
 > The SDK warns once in a browser, but that is not protection.
@@ -54,7 +54,7 @@ Money is always a string: `"10.50"`, never a number.
 ### Keys, URLs and test mode
 
 - `apiKey` is `smk_...`; a key with the `smk_test_` prefix works in test mode (test customers, test limits).
-- `baseUrl` defaults to `https://api.smounters.com`. Use `https://dev-api.smounters.com` for the dev stand.
+- `baseUrl` defaults to `https://api.saldanta.com`. Use `https://dev-api.saldanta.com` for the dev stand.
 - `timeout` (default 30 s) covers a call with its retries. `maxRetries` (default 3) applies to safe retries only.
 
 ### Idempotency and retries
@@ -176,7 +176,7 @@ node test/smoke.mjs  # the same vectors against dist/, also with bun and deno
 
 The live scenario (`test/live.mjs`) runs against the dev server on a schedule and on demand (Actions → live).
 It needs the repo secrets `BILLING_API_KEY`, `BILLING_API_SECRET` and `BILLING_BASE_URL`; without them it is skipped.
-Locally: `npm run build && BILLING_API_KEY=... BILLING_API_SECRET=... BILLING_BASE_URL=https://dev-api.smounters.com npm run live`.
+Locally: `npm run build && BILLING_API_KEY=... BILLING_API_SECRET=... BILLING_BASE_URL=https://dev-api.saldanta.com npm run live`.
 
 ## Development
 
